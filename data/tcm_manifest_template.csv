@@ -1,0 +1,4 @@
+signal_path,vb_mm,run_id,tool_id,spindle_rpm,feed_mm_min,depth_of_cut_mm
+C:/path/to/signals/run01_pass001.npy,0.04,run01,toolA,6000,350,0.5
+C:/path/to/signals/run01_pass002.npy,0.11,run01,toolA,6000,350,0.5
+C:/path/to/signals/run02_pass001.npy,0.31,run02,toolA,7000,400,0.7

@@ -1,0 +1,9 @@
+task: tool_condition_monitoring
+sensor: accelerometer
+axes: [x, y, z]
+default_sampling_rate_hz: 20000
+class_definition:
+  fresh: vb_mm < 0.1
+  worn: 0.1 <= vb_mm <= 0.3
+  end_of_life: vb_mm > 0.3
+manifest_csv: data/tcm_manifest.csv

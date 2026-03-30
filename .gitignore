@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Experiment artifacts
+models/
+outputs/
+data/tcm_synth/
+data/phm2010_prepared/
+
+# OS/editor
+.DS_Store
+Thumbs.db
