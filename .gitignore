@@ -11,6 +11,7 @@ models/
 outputs/
 data/tcm_synth/
 data/phm2010_prepared/
+data/tcm_results_synth/
 
 # OS/editor
 .DS_Store

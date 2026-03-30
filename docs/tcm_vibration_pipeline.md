@@ -85,3 +85,39 @@ Benchmark on GPU runtime (if available):
 Run TensorRT `trtexec` benchmark (Jetson/devkit):
 
 - `python src/benchmark_tcm_onnx.py --onnx models/tcm/model.onnx --provider cuda --run-trtexec`
+
+## 9) Experiment Outputs (Research-Style Reporting)
+
+This repository includes baseline experiment artifacts under `docs/experiments/`:
+
+- `experiment_results.md` (accuracy summary)
+- `confusion_matrix_raw1d.png` and `confusion_matrix_spec2d.png`
+- `loss_curves.png`
+- `comparison_table.md`
+
+To regenerate these artifacts after training:
+
+- `python src/generate_experiment_results.py`
+
+## 10) Design Decisions
+
+### Why vibration sensing
+
+- Vibration has high sensitivity to tool wear, chatter, and impact-like events that correlate with flank wear progression.
+- Accelerometers are practical to mount on spindle housing/tool holder with low integration complexity.
+
+### Why the chosen window size
+
+- Baseline experiments use `window_size=1024` for rapid iteration and lower latency.
+- The pipeline parameterizes this value because frequency resolution improves with larger windows while reaction speed improves with smaller windows.
+
+### Why the STFT parameters
+
+- STFT defaults (`nperseg=256`, `noverlap=128`) provide a balanced time-frequency representation suitable for non-stationary machining dynamics.
+- 50% overlap captures transient variation without excessive redundancy.
+
+### Why the model architecture
+
+- `raw1d` is a lightweight time-series baseline that learns directly from waveform segments.
+- `spec2d` converts signals into spectrograms and uses ResNet-18, enabling strong inductive biases from mature 2D CNN design.
+- Running both supports clear ablation and architecture-level comparison.
